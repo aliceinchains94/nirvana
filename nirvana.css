@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #000000, #8b0000);
+  font-family: "Archivo Black";
+  color: white;
+  text-align: center;
+}
+
+.page2-title {
+  margin: 40px 0;
+  text-transform: uppercase;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gallery img {
+  width: 250px;
+  transition: 0.5s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1) rotate(-2deg);
+  filter: brightness(120%);
+}
+
+@media (max-width: 768px) {
+  .gallery img { width: 180px; }
+}

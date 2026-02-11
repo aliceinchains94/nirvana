@@ -1,0 +1,215 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0d0d0f, #1c1c1c, #2a2f33);
+  font-family: "Courier New", monospace;
+  color: #cfcfcf;
+  overflow-x: hidden;
+}
+
+/* GRAIN */
+.grain {
+  position: fixed;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* DECOR */
+.decor {
+  position: fixed;
+  opacity: 0.2;
+  width: 120px;
+  z-index: 0;
+}
+
+.decor1 { top: 10%; left: 5%; }
+.decor2 { bottom: 15%; right: 5%; }
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* GLITCH TITLE */
+.glitch {
+  font-family: "Archivo Black";
+  font-size: 3rem;
+  letter-spacing: 6px;
+  position: relative;
+  text-transform: uppercase;
+  color: #9ea7ad;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.glitch::before {
+  color: white;
+  animation: glitch1 2s infinite;
+}
+
+.glitch::after {
+  color: #8fa3ad;
+  animation: glitch2 1.5s infinite;
+}
+
+@keyframes glitch1 {
+  0% { transform: translate(-3px, -2px); }
+  50% { transform: translate(3px, 2px); }
+  100% { transform: translate(-2px, 1px); }
+}
+
+@keyframes glitch2 {
+  0% { transform: translate(3px, 2px); }
+  50% { transform: translate(-3px, -2px); }
+  100% { transform: translate(2px, -1px); }
+}
+
+/* BANNERS */
+.banner img,
+.final-banner img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border: 2px solid #9ea7ad;
+}
+
+/* BUTTONS */
+.btn {
+  font-family: "Archivo Black";
+  padding: 15px 30px;
+  background: transparent;
+  border: 2px solid #9ea7ad;
+  color: #9ea7ad;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.distorted:hover {
+  transform: skew(-6deg) scale(1.1);
+  box-shadow: 0 0 20px #8fa3ad;
+}
+
+.glitch-btn:hover {
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(1px,-1px); }
+  50% { transform: translate(-2px,2px); }
+  100% { transform: translate(1px,-1px); }
+}
+
+/* HIDDEN IMAGE */
+.hidden {
+  display: none;
+  margin-top: 20px;
+}
+
+.hidden img {
+  width: 100%;
+  max-width: 700px;
+  border: 2px dashed #9ea7ad;
+}
+
+/* TEXT */
+.love-text {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+/* IMAGE ROW */
+.image-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.image-row img {
+  width: 220px;
+  filter: grayscale(100%);
+  transition: 0.4s;
+}
+
+.image-row img:hover {
+  filter: none;
+  transform: rotate(-4deg) scale(1.08);
+}
+
+/* SCRAPBOOK */
+.scrapbook {
+  display: flex;
+  justify-content: center;
+}
+
+.scrap-card {
+  width: 350px;
+  height: 350px;
+  perspective: 1000px;
+  position: relative;
+}
+
+.scrap-front,
+.scrap-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transition: transform 1s;
+}
+
+.scrap-front img,
+.scrap-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid #9ea7ad;
+}
+
+.scrap-back {
+  transform: rotateY(180deg);
+}
+
+.scrap-card.flipped .scrap-front {
+  transform: rotateY(180deg);
+}
+
+.scrap-card.flipped .scrap-back {
+  transform: rotateY(360deg);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .glitch { font-size: 2rem; }
+  .image-row img { width: 150px; }
+  .scrap-card { width: 250px; height: 250px; }
+}
+
+#audioButton {
+  padding: 20px 40px;
+  font-size: 1.5rem;
+  background-color: #000;
+  border: 3px solid #ffff;
+  border-radius: 10px;
+  color: #ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px #ffffff;
+}
+
+#audioButton:hover {
+  background-color: #ffffff;
+  color: #000;
+  box-shadow: 0 0 30px #ffffff;
+}
